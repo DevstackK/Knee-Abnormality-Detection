@@ -1,0 +1,39 @@
+{
+  "name": "rsna-knee-production-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "api": "../rsna-knee-app-venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir api",
+    "test": "../rsna-knee-app-venv/bin/pytest -q",
+    "train:reports": "../rsna-knee-app-venv/bin/python scripts/train_report_baseline.py",
+    "train:image": "../rsna-knee-app-venv/bin/python scripts/train_image_baseline.py --submission",
+    "train:image:weak": "../rsna-knee-app-venv/bin/python scripts/train_image_baseline.py --submission --labels-csv data/processed/train_report_weak_labels.csv",
+    "submit:image": "../rsna-knee-app-venv/bin/python scripts/train_image_baseline.py --submission",
+    "train:cnn": "../rsna-knee-app-venv/bin/python scripts/train_cnn_embedding_baseline.py --submission",
+    "train:cnn:weak": "../rsna-knee-app-venv/bin/python scripts/train_cnn_embedding_baseline.py --submission --labels-csv data/processed/train_report_weak_labels.csv --classifier extratrees --gold-validation",
+    "submit:cnn": "../rsna-knee-app-venv/bin/python scripts/train_cnn_embedding_baseline.py --submission",
+    "train:finetune": "../rsna-knee-app-venv/bin/python scripts/train_2p5d_finetune.py --submission --labels-csv data/processed/train_report_weak_labels.csv --gold-validation",
+    "train:finetune:gpu": "../rsna-knee-app-venv/bin/python scripts/train_2p5d_finetune.py --device cuda --submission --labels-csv data/processed/train_report_weak_labels.csv --gold-validation --epochs 20 --batch-size 32 --image-size 224",
+    "labels:weak": "../rsna-knee-app-venv/bin/python scripts/generate_report_weak_labels.py",
+    "download:metadata": "bash scripts/download_kaggle.sh metadata",
+    "download:all": "bash scripts/download_kaggle.sh all",
+    "download:mega": "bash scripts/download_mega.sh",
+    "upload:mega": "bash scripts/upload_mega.sh"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5"
+  }
+}

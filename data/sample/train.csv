@@ -1,0 +1,3 @@
+StudyInstanceUID,Report,ACL,MCL,Medial Meniscus,Lateral Meniscus,Medial OA,Lateral OA,PF OA,Effusion,Synovitis,Baker's,Contusion,Fracture
+1.2.826.0.1.3680043.8.498.90000000000000000000000000000000001,Synthetic knee MRI shows moderate joint effusion and medial meniscus posterior horn tear. ACL and MCL are intact. No fracture.,0,0,1,0,0,0,1,1,0,0,0,0
+1.2.826.0.1.3680043.8.498.90000000000000000000000000000000002,Synthetic knee MRI demonstrates ACL sprain pattern with bone contusion and small Baker's cyst. No meniscal tear is identified.,1,0,0,0,0,0,0,1,0,1,1,0

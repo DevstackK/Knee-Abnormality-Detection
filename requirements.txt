@@ -1,0 +1,17 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pandas==2.3.2
+numpy==2.3.2
+pydantic==2.11.7
+pydantic-settings==2.10.1
+pydicom==3.0.1
+Pillow==11.3.0
+scikit-learn==1.7.1
+joblib==1.5.1
+python-multipart==0.0.20
+pytest==8.4.1
+httpx==0.28.1
+torch==2.13.0
+torchvision==0.28.0
+timm==1.0.28
+safetensors==0.8.0

@@ -1,0 +1,11 @@
+services:
+  rsna-knee-app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RSNA_DATA_DIR: /app/data/raw
+      RSNA_MODEL_PATH: /app/models/report_baseline.joblib
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
